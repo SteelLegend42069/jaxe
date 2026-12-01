@@ -142,7 +142,10 @@ function Get-Tier($hw, $s, [bool]$NoMod = $false) {
     # PCs under 24 GB (less commit, at the cost of disk reads): on 32 GB it went out to disk and came
     # back while the world streamed in, frames of 200+ ms while moving.
     if ($hw.RamGB -lt 24) { $e.JAXE_FILE_PHYSICAL = 1 } else { $e.JAXE_FILE_PHYSICAL = 0 }
-    $e.JAXE_LIST_IDLE_MOST = 128; $e.JAXE_LIST_IDLE_TRIM_S = 30
+    # Keep enough command lists to absorb the submit/land burst on RAM-rich PCs.
+    # The runtime's 512 MiB idle-scratch cap and pressure trimming still bound retention.
+    $e.JAXE_LIST_IDLE_MOST = if ($hw.RamGB -ge 24) { 512 } else { 128 }
+    $e.JAXE_LIST_IDLE_TRIM_S = 30
     $e.JAXE_LATE_WAIT_LISTS = 128; $e.JAXE_SNAPSHOT_POOL = 24; $e.JAXE_STAGING_MAX_MB = 96
     $e.JAXE_STAGING_IDLE_MS = 1000; $e.JAXE_WINDOW_IDLE_MS = 2000
     # Copies of title memory in the card's memory nothing read for 30 s go (they were kept ten minutes): beach
@@ -241,7 +244,7 @@ function Get-Tier($hw, $s, [bool]$NoMod = $false) {
     if ($s.Performance -eq 'On') {
         $e.JAXE_TEXTURE_MAX = 512; $e.JAXE_FSR_4K = '0'
         $e.JAXE_STAGING_MAX_MB = 96
-        $e.JAXE_READ_KEEP_MB = 8; $e.JAXE_LIST_IDLE_MOST = 128
+        $e.JAXE_READ_KEEP_MB = 8
         # On Series X the PC upscaler only runs as FSR to 4K, so with it off there is no FSR and no frame gen.
         if ($console -eq 'series-x' -and $up -ne 'Off') {
             $e.JAXE_FIDELITYFX_FRAMEGEN = 0
