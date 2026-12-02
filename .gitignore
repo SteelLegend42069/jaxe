@@ -79,5 +79,20 @@
 *.swp
 Thumbs.db
 .DS_Store
+
+# Local-only files: They serve no purpose being public
 opencode.jsonc
 GOAL.md
+NAMING_RESTRICTION.md
+docs/WAVE13-MASTER-PLAN.md
+docs/WAVE13-FPS.md
+docs/WAVE12-13-FIX-PLAN.md
+docs/upstream-sync-analysis.md
+docs/TESTING-HANDOFF.md
+docs/reports/checkpoint-02.md
+docs/reports/checkpoint-01.md
+docs/README-RULES.md
+docs/integration-community-prs.md
+docs/GUI-LAUNCHER-SPEC.md
+AGENTS.md
+README-local.md
